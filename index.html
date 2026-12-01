@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vågjakten – ljud, eko och doppler</title>
+  <meta name="description" content="Fysik åk 7–9: frekvens, hertz, amplitud, ekolod och dopplereffekten – hör, mät och räkna.">
+  <meta name="theme-color" content="#123a5c">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start -->
+    <section class="screen" id="home">
+      <h1>Vågjakten</h1>
+      <p class="lead">Ljud är vågor. Hör dem, se dem, mät dem – och var redo för provet.</p>
+      <div class="stations">
+        <button class="station" data-go="wave" type="button"><span class="emoji">〰️</span><b>Svängningar</b><small>frekvens · hertz · amplitud</small><i id="star-wave"></i></button>
+        <button class="station" data-go="sonar" type="button"><span class="emoji">🚢</span><b>Ekolodet</b><small>eko · djup · ljudets fart</small><i id="star-sonar"></i></button>
+        <button class="station" data-go="doppler" type="button"><span class="emoji">🚑</span><b>Dopplereffekten</b><small>tonhöjd som rör sig</small><i id="star-doppler"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji">📝</span><b>Provträning</b><small>tio frågor, med förklaring</small><i id="star-quiz"></i></button>
+      </div>
+      <p class="fine">Fysik åk 7–9 · Lgr22: hur ljud uppstår, breder ut sig och kan registreras. Gratis, utan konto.</p>
+    </section>
+
+    <!-- Station 1: waves -->
+    <section class="screen" id="wave" hidden>
+      <h2>Svängningar</h2>
+      <p class="task" id="wave-task"></p>
+      <canvas id="scope" width="800" height="240" aria-label="Oscilloskop som visar ljudvågen"></canvas>
+      <div class="readout" id="wave-read"></div>
+      <div class="sliders">
+        <label>Frekvens <output id="f-out"></output>
+          <input type="range" id="freq" min="0" max="1000" value="500" aria-label="Frekvens">
+        </label>
+        <label>Amplitud <output id="a-out"></output>
+          <input type="range" id="amp" min="5" max="100" value="50" aria-label="Amplitud">
+        </label>
+      </div>
+      <div class="row">
+        <button class="secondary" id="play-tone" type="button">▶ Lyssna</button>
+        <button class="primary" id="wave-check" type="button">Klar!</button>
+      </div>
+      <p class="feedback" id="wave-fb" aria-live="assertive"></p>
+    </section>
+
+    <!-- Station 2: sonar -->
+    <section class="screen" id="sonar" hidden>
+      <h2>Ekolodet</h2>
+      <p class="task">Båten skickar ett ljud rakt ner. Det studsar mot botten och kommer tillbaka. Ljudet går <b>1500 m/s</b> i vatten. Hur djupt är det?</p>
+      <canvas id="sea" width="800" height="320" aria-label="Havet med båten och botten"></canvas>
+      <div class="row">
+        <button class="secondary" id="ping" type="button">📡 Skicka ping</button>
+        <span class="timer" id="echo-time">Tid fram och tillbaka: –</span>
+      </div>
+      <div class="row answer">
+        <label for="depth">Djup:</label>
+        <input id="depth" type="number" inputmode="decimal" min="0" step="any" placeholder="?" aria-label="Djup i meter"> <span>m</span>
+        <button class="primary" id="sonar-check" type="button">Svara</button>
+      </div>
+      <p class="hint" id="sonar-hint"></p>
+      <p class="feedback" id="sonar-fb" aria-live="assertive"></p>
+    </section>
+
+    <!-- Station 3: doppler -->
+    <section class="screen" id="doppler" hidden>
+      <h2>Dopplereffekten</h2>
+      <p class="task" id="dop-task"></p>
+      <canvas id="road" width="800" height="220" aria-label="Vägen där ambulansen kör förbi dig"></canvas>
+      <div class="row">
+        <button class="secondary" id="drive" type="button">🚑 Kör förbi</button>
+        <label class="speed">Fart <output id="v-out"></output>
+          <input type="range" id="speed" min="10" max="60" value="30" aria-label="Ambulansens fart">
+        </label>
+      </div>
+      <div class="choices" id="dop-choices"></div>
+      <p class="feedback" id="dop-fb" aria-live="assertive"></p>
+    </section>
+
+    <!-- Station 4: quiz -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Provträning <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
